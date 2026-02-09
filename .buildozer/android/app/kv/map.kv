@@ -1,0 +1,634 @@
+#:kivy 2.0
+
+<MapScreen>:
+    name: 'map'
+    
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 0
+        spacing: 0
+        
+        # Header Section
+        BoxLayout:
+            size_hint_y: 0.08
+            padding: [15, 10, 15, 10]
+            canvas.before:
+                Color:
+                    rgba: 0.18, 0.49, 0.20, 1  # Dark green #2E7D32
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+            
+            Button:
+                text: '←'
+                font_size: '24sp'
+                size_hint_x: 0.15
+                background_color: 0, 0, 0, 0
+                color: 1, 1, 1, 1
+                on_release: root.go_back()
+            
+            Label:
+                text: 'Waste Collection Map'
+                font_size: '18sp'
+                bold: True
+                color: 1, 1, 1, 1
+                halign: 'center'
+                valign: 'middle'
+                text_size: self.size
+            
+            Button:
+                text: '📍'
+                font_size: '24sp'
+                size_hint_x: 0.15
+                background_color: 0, 0, 0, 0
+                color: 1, 1, 1, 1
+                on_release: root.center_on_user_location()
+        
+        # Scrollable Content
+        ScrollView:
+            do_scroll_x: False
+            do_scroll_y: True
+            
+            BoxLayout:
+                orientation: 'vertical'
+                padding: [20, 20, 20, 20]
+                spacing: 15
+                size_hint_y: None
+                height: self.minimum_height
+                canvas.before:
+                    Color:
+                        rgba: 0.95, 0.95, 0.95, 1  # Light gray background
+                    Rectangle:
+                        pos: self.pos
+                        size: self.size
+                
+                # Map Legend
+                BoxLayout:
+                    orientation: 'vertical'
+                    size_hint_y: None
+                    height: 80
+                    spacing: 8
+                    
+                    Label:
+                        text: 'Map Legend'
+                        font_size: '16sp'
+                        bold: True
+                        color: 0.1, 0.1, 0.1, 1
+                        size_hint_y: 0.4
+                        halign: 'left'
+                        valign: 'middle'
+                        text_size: self.size
+                    
+                    BoxLayout:
+                        size_hint_y: 0.6
+                        spacing: 15
+                        
+                        BoxLayout:
+                            spacing: 5
+                            
+                            Label:
+                                text: '●'
+                                font_size: '20sp'
+                                color: 0.4, 0.73, 0.42, 1  # Green
+                                size_hint_x: 0.15
+                            
+                            Label:
+                                text: 'Collection\nPoints'
+                                font_size: '10sp'
+                                color: 0.3, 0.3, 0.3, 1
+                                halign: 'left'
+                                valign: 'middle'
+                                text_size: self.size
+                        
+                        BoxLayout:
+                            spacing: 5
+                            
+                            Label:
+                                text: '●'
+                                font_size: '20sp'
+                                color: 0.95, 0.85, 0.15, 1  # Yellow
+                                size_hint_x: 0.15
+                            
+                            Label:
+                                text: 'Overflowing'
+                                font_size: '10sp'
+                                color: 0.3, 0.3, 0.3, 1
+                                halign: 'left'
+                                valign: 'middle'
+                                text_size: self.size
+                        
+                        BoxLayout:
+                            spacing: 5
+                            
+                            Label:
+                                text: '●'
+                                font_size: '20sp'
+                                color: 0.95, 0.15, 0.15, 1  # Red
+                                size_hint_x: 0.15
+                            
+                            Label:
+                                text: 'Illegal Sites'
+                                font_size: '10sp'
+                                color: 0.3, 0.3, 0.3, 1
+                                halign: 'left'
+                                valign: 'middle'
+                                text_size: self.size
+                
+                # Map Display
+                BoxLayout:
+                    size_hint_y: None
+                    height: 350
+                    canvas.before:
+                        Color:
+                            rgba: 0.88, 0.96, 0.88, 1  # Light mint green
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [15,]
+                    
+                    RelativeLayout:
+                        id: map_container
+                        
+                        # Grid background (visual effect)
+                        canvas.before:
+                            Color:
+                                rgba: 0.8, 0.92, 0.8, 0.3
+                            Line:
+                                points: [self.x, self.y + self.height/4, self.x + self.width, self.y + self.height/4]
+                                width: 1
+                            Line:
+                                points: [self.x, self.y + self.height/2, self.x + self.width, self.y + self.height/2]
+                                width: 1
+                            Line:
+                                points: [self.x, self.y + 3*self.height/4, self.x + self.width, self.y + 3*self.height/4]
+                                width: 1
+                            Line:
+                                points: [self.x + self.width/4, self.y, self.x + self.width/4, self.y + self.height]
+                                width: 1
+                            Line:
+                                points: [self.x + self.width/2, self.y, self.x + self.width/2, self.y + self.height]
+                                width: 1
+                            Line:
+                                points: [self.x + 3*self.width/4, self.y, self.x + 3*self.width/4, self.y + self.height]
+                                width: 1
+                        
+                        # BUEA text overlay
+                        Label:
+                            text: 'BUEA'
+                            font_size: '48sp'
+                            bold: True
+                            color: 0.7, 0.85, 0.7, 0.4
+                            pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+                        
+                        # Location markers will be dynamically added here
+                        # These are placeholder positions
+                        Button:
+                            text: '📍'
+                            font_size: '24sp'
+                            size_hint: None, None
+                            size: 40, 40
+                            pos_hint: {'x': 0.7, 'y': 0.7}
+                            background_color: 0, 0, 0, 0
+                            on_release: root.show_location_details('Great Soppo Collection Point')
+                        
+                        Button:
+                            text: '📍'
+                            font_size: '24sp'
+                            size_hint: None, None
+                            size: 40, 40
+                            pos_hint: {'x': 0.4, 'y': 0.5}
+                            background_color: 0, 0, 0, 0
+                            on_release: root.show_location_details('Molyko Collection Point')
+                        
+                        Button:
+                            text: '📍'
+                            font_size: '24sp'
+                            size_hint: None, None
+                            size: 40, 40
+                            pos_hint: {'x': 0.15, 'y': 0.35}
+                            background_color: 0, 0, 0, 0
+                            on_release: root.show_location_details('Bonduma Collection Point')
+                        
+                        Button:
+                            text: '📍'
+                            font_size: '24sp'
+                            size_hint: None, None
+                            size: 40, 40
+                            pos_hint: {'x': 0.5, 'y': 0.25}
+                            background_color: 0, 0, 0, 0
+                            on_release: root.show_location_details('Molyko Collection Point')
+                        
+                        Button:
+                            text: '📍'
+                            font_size: '24sp'
+                            size_hint: None, None
+                            size: 40, 40
+                            pos_hint: {'x': 0.65, 'y': 0.3}
+                            background_color: 0, 0, 0, 0
+                            on_release: root.show_location_details('Mile 16 Collection Point')
+                
+                # All Locations Section
+                Label:
+                    text: 'All Locations'
+                    font_size: '16sp'
+                    bold: True
+                    color: 0.1, 0.1, 0.1, 1
+                    size_hint_y: None
+                    height: 30
+                    halign: 'left'
+                    valign: 'middle'
+                    text_size: self.size
+                
+                # Location Items List
+                # Location 1
+                BoxLayout:
+                    size_hint_y: None
+                    height: 70
+                    padding: [15, 10]
+                    spacing: 12
+                    canvas.before:
+                        Color:
+                            rgba: 1, 1, 1, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [10,]
+                    
+                    Button:
+                        background_color: 0, 0, 0, 0
+                        on_release: root.navigate_to_location('Great Soppo Collection Point', 'Great soppo Buea')
+                        
+                        BoxLayout:
+                            spacing: 12
+                            
+                            Label:
+                                text: '✓'
+                                font_size: '24sp'
+                                color: 0.4, 0.73, 0.42, 1
+                                size_hint_x: 0.1
+                            
+                            BoxLayout:
+                                orientation: 'vertical'
+                                spacing: 2
+                                
+                                Label:
+                                    text: 'Great Soppo Collection Point'
+                                    font_size: '13sp'
+                                    bold: True
+                                    color: 0.1, 0.1, 0.1, 1
+                                    halign: 'left'
+                                    valign: 'bottom'
+                                    text_size: self.size
+                                
+                                Label:
+                                    text: 'Great soppo Buea'
+                                    font_size: '11sp'
+                                    color: 0.5, 0.5, 0.5, 1
+                                    halign: 'left'
+                                    valign: 'top'
+                                    text_size: self.size
+                            
+                            Label:
+                                text: '📍'
+                                font_size: '20sp'
+                                size_hint_x: 0.1
+                
+                # Location 2
+                BoxLayout:
+                    size_hint_y: None
+                    height: 70
+                    padding: [15, 10]
+                    spacing: 12
+                    canvas.before:
+                        Color:
+                            rgba: 1, 1, 1, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [10,]
+                    
+                    Button:
+                        background_color: 0, 0, 0, 0
+                        on_release: root.navigate_to_location('Molyko Collection Point', 'Molyko Buea')
+                        
+                        BoxLayout:
+                            spacing: 12
+                            
+                            Label:
+                                text: '✓'
+                                font_size: '24sp'
+                                color: 0.4, 0.73, 0.42, 1
+                                size_hint_x: 0.1
+                            
+                            BoxLayout:
+                                orientation: 'vertical'
+                                spacing: 2
+                                
+                                Label:
+                                    text: 'Molyko Collection Point'
+                                    font_size: '13sp'
+                                    bold: True
+                                    color: 0.1, 0.1, 0.1, 1
+                                    halign: 'left'
+                                    valign: 'bottom'
+                                    text_size: self.size
+                                
+                                Label:
+                                    text: 'Molyko Buea'
+                                    font_size: '11sp'
+                                    color: 0.5, 0.5, 0.5, 1
+                                    halign: 'left'
+                                    valign: 'top'
+                                    text_size: self.size
+                            
+                            Label:
+                                text: '📍'
+                                font_size: '20sp'
+                                size_hint_x: 0.1
+                
+                # Location 3
+                BoxLayout:
+                    size_hint_y: None
+                    height: 70
+                    padding: [15, 10]
+                    spacing: 12
+                    canvas.before:
+                        Color:
+                            rgba: 1, 1, 1, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [10,]
+                    
+                    Button:
+                        background_color: 0, 0, 0, 0
+                        on_release: root.navigate_to_location('Bonduma Collection Point', 'Bonduma gate Buea')
+                        
+                        BoxLayout:
+                            spacing: 12
+                            
+                            Label:
+                                text: '✓'
+                                font_size: '24sp'
+                                color: 0.4, 0.73, 0.42, 1
+                                size_hint_x: 0.1
+                            
+                            BoxLayout:
+                                orientation: 'vertical'
+                                spacing: 2
+                                
+                                Label:
+                                    text: 'Bonduma Collection Point'
+                                    font_size: '13sp'
+                                    bold: True
+                                    color: 0.1, 0.1, 0.1, 1
+                                    halign: 'left'
+                                    valign: 'bottom'
+                                    text_size: self.size
+                                
+                                Label:
+                                    text: 'Bonduma gate Buea'
+                                    font_size: '11sp'
+                                    color: 0.5, 0.5, 0.5, 1
+                                    halign: 'left'
+                                    valign: 'top'
+                                    text_size: self.size
+                            
+                            Label:
+                                text: '📍'
+                                font_size: '20sp'
+                                size_hint_x: 0.1
+                
+                # Location 4
+                BoxLayout:
+                    size_hint_y: None
+                    height: 70
+                    padding: [15, 10]
+                    spacing: 12
+                    canvas.before:
+                        Color:
+                            rgba: 1, 1, 1, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [10,]
+                    
+                    Button:
+                        background_color: 0, 0, 0, 0
+                        on_release: root.navigate_to_location('Molyko Collection Point', 'Molyko Buea')
+                        
+                        BoxLayout:
+                            spacing: 12
+                            
+                            Label:
+                                text: '✓'
+                                font_size: '24sp'
+                                color: 0.4, 0.73, 0.42, 1
+                                size_hint_x: 0.1
+                            
+                            BoxLayout:
+                                orientation: 'vertical'
+                                spacing: 2
+                                
+                                Label:
+                                    text: 'Molyko Collection Point'
+                                    font_size: '13sp'
+                                    bold: True
+                                    color: 0.1, 0.1, 0.1, 1
+                                    halign: 'left'
+                                    valign: 'bottom'
+                                    text_size: self.size
+                                
+                                Label:
+                                    text: 'Molyko Buea'
+                                    font_size: '11sp'
+                                    color: 0.5, 0.5, 0.5, 1
+                                    halign: 'left'
+                                    valign: 'top'
+                                    text_size: self.size
+                            
+                            Label:
+                                text: '📍'
+                                font_size: '20sp'
+                                size_hint_x: 0.1
+                
+                # Location 5
+                BoxLayout:
+                    size_hint_y: None
+                    height: 70
+                    padding: [15, 10]
+                    spacing: 12
+                    canvas.before:
+                        Color:
+                            rgba: 1, 1, 1, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [10,]
+                    
+                    Button:
+                        background_color: 0, 0, 0, 0
+                        on_release: root.navigate_to_location('Mile 16 Collection Point', 'Mile 16  Buea')
+                        
+                        BoxLayout:
+                            spacing: 12
+                            
+                            Label:
+                                text: '✓'
+                                font_size: '24sp'
+                                color: 0.4, 0.73, 0.42, 1
+                                size_hint_x: 0.1
+                            
+                            BoxLayout:
+                                orientation: 'vertical'
+                                spacing: 2
+                                
+                                Label:
+                                    text: 'Mile 16 Collection Point'
+                                    font_size: '13sp'
+                                    bold: True
+                                    color: 0.1, 0.1, 0.1, 1
+                                    halign: 'left'
+                                    valign: 'bottom'
+                                    text_size: self.size
+                                
+                                Label:
+                                    text: 'Mile 16  Buea'
+                                    font_size: '11sp'
+                                    color: 0.5, 0.5, 0.5, 1
+                                    halign: 'left'
+                                    valign: 'top'
+                                    text_size: self.size
+                            
+                            Label:
+                                text: '📍'
+                                font_size: '20sp'
+                                size_hint_x: 0.1
+                
+                # Location 6
+                BoxLayout:
+                    size_hint_y: None
+                    height: 70
+                    padding: [15, 10]
+                    spacing: 12
+                    canvas.before:
+                        Color:
+                            rgba: 1, 1, 1, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [10,]
+                    
+                    Button:
+                        background_color: 0, 0, 0, 0
+                        on_release: root.navigate_to_location('Mile 17 Collection Point', 'Mile 17  Buea')
+                        
+                        BoxLayout:
+                            spacing: 12
+                            
+                            Label:
+                                text: '✓'
+                                font_size: '24sp'
+                                color: 0.4, 0.73, 0.42, 1
+                                size_hint_x: 0.1
+                            
+                            BoxLayout:
+                                orientation: 'vertical'
+                                spacing: 2
+                                
+                                Label:
+                                    text: 'Mile 17 Collection Point'
+                                    font_size: '13sp'
+                                    bold: True
+                                    color: 0.1, 0.1, 0.1, 1
+                                    halign: 'left'
+                                    valign: 'bottom'
+                                    text_size: self.size
+                                
+                                Label:
+                                    text: 'Mile 17  Buea'
+                                    font_size: '11sp'
+                                    color: 0.5, 0.5, 0.5, 1
+                                    halign: 'left'
+                                    valign: 'top'
+                                    text_size: self.size
+                            
+                            Label:
+                                text: '📍'
+                                font_size: '20sp'
+                                size_hint_x: 0.1
+                
+                # Location 7 - Illegal Dumpsite
+                BoxLayout:
+                    size_hint_y: None
+                    height: 70
+                    padding: [15, 10]
+                    spacing: 12
+                    canvas.before:
+                        Color:
+                            rgba: 1, 1, 1, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [10,]
+                    
+                    Button:
+                        background_color: 0, 0, 0, 0
+                        on_release: root.navigate_to_location('Illegal Dumpsite Reported', 'Near Buea Town')
+                        
+                        BoxLayout:
+                            spacing: 12
+                            
+                            Label:
+                                text: '⚠️'
+                                font_size: '24sp'
+                                color: 0.95, 0.15, 0.15, 1
+                                size_hint_x: 0.1
+                            
+                            BoxLayout:
+                                orientation: 'vertical'
+                                spacing: 2
+                                
+                                Label:
+                                    text: 'Illegal Dumpsite Reported'
+                                    font_size: '13sp'
+                                    bold: True
+                                    color: 0.1, 0.1, 0.1, 1
+                                    halign: 'left'
+                                    valign: 'bottom'
+                                    text_size: self.size
+                                
+                                Label:
+                                    text: 'Near Buea Town'
+                                    font_size: '11sp'
+                                    color: 0.5, 0.5, 0.5, 1
+                                    halign: 'left'
+                                    valign: 'top'
+                                    text_size: self.size
+                            
+                            Label:
+                                text: '📍'
+                                font_size: '20sp'
+                                size_hint_x: 0.1
+                
+                # Report New Issues Button
+                Button:
+                    text: '+ Report New Issues'
+                    size_hint_y: None
+                    height: 50
+                    font_size: '15sp'
+                    bold: True
+                    background_color: 0, 0, 0, 0
+                    color: 1, 1, 1, 1
+                    canvas.before:
+                        Color:
+                            rgba: 0.95, 0.25, 0.25, 1  # Red
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [12,]
+                    on_release: root.open_report_screen()
+                
+                Widget:
+                    size_hint_y: None
+                    height: 20

@@ -1,0 +1,618 @@
+#:kivy 2.0
+
+<IncentiveScreen>:
+    name: 'incentive'
+    
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 0
+        spacing: 0
+        
+        # Header Section
+        BoxLayout:
+            size_hint_y: 0.08
+            padding: [15, 10, 15, 10]
+            canvas.before:
+                Color:
+                    rgba: 0.18, 0.49, 0.20, 1  # Dark green #2E7D32
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+            
+            Button:
+                text: '←'
+                font_size: '24sp'
+                size_hint_x: 0.15
+                background_color: 0, 0, 0, 0
+                color: 1, 1, 1, 1
+                on_release: root.go_back()
+            
+            Label:
+                text: 'Incentives & Rewards'
+                font_size: '18sp'
+                bold: True
+                color: 1, 1, 1, 1
+                halign: 'left'
+                valign: 'middle'
+                text_size: self.size
+        
+        # Scrollable Content
+        ScrollView:
+            do_scroll_x: False
+            do_scroll_y: True
+            
+            BoxLayout:
+                orientation: 'vertical'
+                padding: [20, 20, 20, 20]
+                spacing: 20
+                size_hint_y: None
+                height: self.minimum_height
+                canvas.before:
+                    Color:
+                        rgba: 0.93, 0.93, 0.93, 1  # Light gray background
+                    Rectangle:
+                        pos: self.pos
+                        size: self.size
+                
+                # Total Balance Card
+                BoxLayout:
+                    orientation: 'vertical'
+                    size_hint_y: None
+                    height: 200
+                    padding: [20, 20]
+                    spacing: 10
+                    canvas.before:
+                        Color:
+                            rgba: 0.4, 0.73, 0.42, 1  # Green
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [15,]
+                    
+                    Label:
+                        text: 'Total Balance'
+                        font_size: '14sp'
+                        color: 1, 1, 1, 0.9
+                        size_hint_y: 0.15
+                        halign: 'center'
+                        valign: 'middle'
+                        text_size: self.size
+                    
+                    BoxLayout:
+                        size_hint_y: 0.35
+                        spacing: 10
+                        
+                        Label:
+                            text: '🏅'
+                            font_size: '40sp'
+                            size_hint_x: 0.3
+                        
+                        Label:
+                            id: total_balance
+                            text: '1250'
+                            font_size: '48sp'
+                            bold: True
+                            color: 1, 1, 1, 1
+                            halign: 'left'
+                            valign: 'middle'
+                            text_size: self.size
+                    
+                    Widget:
+                        size_hint_y: 0.1
+                    
+                    BoxLayout:
+                        size_hint_y: 0.2
+                        spacing: 40
+                        padding: [20, 0]
+                        
+                        Label:
+                            text: 'Level 3'
+                            font_size: '13sp'
+                            color: 1, 1, 1, 0.9
+                            halign: 'center'
+                        
+                        Label:
+                            text: 'Level 4'
+                            font_size: '13sp'
+                            color: 1, 1, 1, 0.9
+                            halign: 'center'
+                    
+                    Label:
+                        text: '750 Points to the next level'
+                        font_size: '12sp'
+                        color: 1, 1, 1, 0.85
+                        size_hint_y: 0.2
+                        halign: 'center'
+                        valign: 'middle'
+                        text_size: self.size
+                
+                # Your Badges Section
+                BoxLayout:
+                    orientation: 'vertical'
+                    size_hint_y: None
+                    height: 140
+                    spacing: 10
+                    
+                    Label:
+                        text: '🏆 Your Badges'
+                        font_size: '16sp'
+                        bold: True
+                        color: 0.2, 0.2, 0.2, 1
+                        size_hint_y: 0.25
+                        halign: 'left'
+                        valign: 'middle'
+                        text_size: self.size
+                    
+                    BoxLayout:
+                        size_hint_y: 0.75
+                        spacing: 10
+                        
+                        # Badge 1: First Scan
+                        BoxLayout:
+                            orientation: 'vertical'
+                            padding: [10, 10]
+                            spacing: 5
+                            canvas.before:
+                                Color:
+                                    rgba: 1, 1, 1, 1
+                                RoundedRectangle:
+                                    pos: self.pos
+                                    size: self.size
+                                    radius: [10,]
+                                Color:
+                                    rgba: 0.9, 0.9, 0.9, 1
+                                Line:
+                                    rounded_rectangle: (self.x, self.y, self.width, self.height, 10)
+                                    width: 1.5
+                            
+                            Label:
+                                text: '🎯'
+                                font_size: '32sp'
+                                size_hint_y: 0.6
+                            
+                            Label:
+                                text: 'First\nScan'
+                                font_size: '10sp'
+                                color: 0.3, 0.3, 0.3, 1
+                                size_hint_y: 0.4
+                                halign: 'center'
+                                valign: 'top'
+                                text_size: self.size
+                        
+                        # Badge 2: Week Warrior
+                        BoxLayout:
+                            orientation: 'vertical'
+                            padding: [10, 10]
+                            spacing: 5
+                            canvas.before:
+                                Color:
+                                    rgba: 1, 1, 1, 1
+                                RoundedRectangle:
+                                    pos: self.pos
+                                    size: self.size
+                                    radius: [10,]
+                                Color:
+                                    rgba: 0.9, 0.9, 0.9, 1
+                                Line:
+                                    rounded_rectangle: (self.x, self.y, self.width, self.height, 10)
+                                    width: 1.5
+                            
+                            Label:
+                                text: '⭐'
+                                font_size: '32sp'
+                                size_hint_y: 0.6
+                            
+                            Label:
+                                text: 'Week\nWarrior'
+                                font_size: '10sp'
+                                color: 0.3, 0.3, 0.3, 1
+                                size_hint_y: 0.4
+                                halign: 'center'
+                                valign: 'top'
+                                text_size: self.size
+                        
+                        # Badge 3: Eco Champ
+                        BoxLayout:
+                            orientation: 'vertical'
+                            padding: [10, 10]
+                            spacing: 5
+                            canvas.before:
+                                Color:
+                                    rgba: 1, 1, 1, 1
+                                RoundedRectangle:
+                                    pos: self.pos
+                                    size: self.size
+                                    radius: [10,]
+                                Color:
+                                    rgba: 0.9, 0.9, 0.9, 1
+                                Line:
+                                    rounded_rectangle: (self.x, self.y, self.width, self.height, 10)
+                                    width: 1.5
+                            
+                            Label:
+                                text: '🏆'
+                                font_size: '32sp'
+                                size_hint_y: 0.6
+                            
+                            Label:
+                                text: 'Eco\nChamp'
+                                font_size: '10sp'
+                                color: 0.3, 0.3, 0.3, 1
+                                size_hint_y: 0.4
+                                halign: 'center'
+                                valign: 'top'
+                                text_size: self.size
+                        
+                        # Badge 4: Master Recycle
+                        BoxLayout:
+                            orientation: 'vertical'
+                            padding: [10, 10]
+                            spacing: 5
+                            canvas.before:
+                                Color:
+                                    rgba: 1, 1, 1, 1
+                                RoundedRectangle:
+                                    pos: self.pos
+                                    size: self.size
+                                    radius: [10,]
+                                Color:
+                                    rgba: 0.9, 0.9, 0.9, 1
+                                Line:
+                                    rounded_rectangle: (self.x, self.y, self.width, self.height, 10)
+                                    width: 1.5
+                            
+                            Label:
+                                text: '👕'
+                                font_size: '32sp'
+                                size_hint_y: 0.6
+                            
+                            Label:
+                                text: 'Master\nRecycle'
+                                font_size: '10sp'
+                                color: 0.3, 0.3, 0.3, 1
+                                size_hint_y: 0.4
+                                halign: 'center'
+                                valign: 'top'
+                                text_size: self.size
+                
+                # Reward Marketplace Section
+                Label:
+                    text: '🎁 Reward Marketplace'
+                    font_size: '16sp'
+                    bold: True
+                    color: 0.2, 0.2, 0.2, 1
+                    size_hint_y: None
+                    height: 30
+                    halign: 'left'
+                    valign: 'middle'
+                    text_size: self.size
+                
+                # Marketplace Items
+                # Item 1: Restaurant Discount
+                BoxLayout:
+                    size_hint_y: None
+                    height: 80
+                    padding: [15, 10]
+                    spacing: 15
+                    canvas.before:
+                        Color:
+                            rgba: 1, 1, 1, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [10,]
+                    
+                    Label:
+                        text: '🍽️'
+                        font_size: '36sp'
+                        size_hint_x: 0.15
+                    
+                    BoxLayout:
+                        orientation: 'vertical'
+                        spacing: 2
+                        size_hint_x: 0.55
+                        
+                        Label:
+                            text: '5% Discount at Ngiforbi Resto'
+                            font_size: '13sp'
+                            bold: True
+                            color: 0.2, 0.2, 0.2, 1
+                            halign: 'left'
+                            valign: 'bottom'
+                            text_size: self.size
+                        
+                        Label:
+                            text: 'Enjoy a meal with savings'
+                            font_size: '11sp'
+                            color: 0.5, 0.5, 0.5, 1
+                            halign: 'left'
+                            valign: 'top'
+                            text_size: self.size
+                        
+                        Label:
+                            text: '💚500'
+                            font_size: '12sp'
+                            color: 0.4, 0.73, 0.42, 1
+                            halign: 'left'
+                            valign: 'top'
+                            text_size: self.size
+                    
+                    Button:
+                        text: 'Redeem'
+                        size_hint_x: 0.3
+                        background_color: 0, 0, 0, 0
+                        color: 1, 1, 1, 1
+                        canvas.before:
+                            Color:
+                                rgba: 0.4, 0.73, 0.42, 1
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [8,]
+                        on_release: root.redeem_reward('restaurant', 500)
+                
+                # Item 2: Community Badge
+                BoxLayout:
+                    size_hint_y: None
+                    height: 80
+                    padding: [15, 10]
+                    spacing: 15
+                    canvas.before:
+                        Color:
+                            rgba: 1, 1, 1, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [10,]
+                    
+                    Label:
+                        text: '🏆'
+                        font_size: '36sp'
+                        size_hint_x: 0.15
+                    
+                    BoxLayout:
+                        orientation: 'vertical'
+                        spacing: 2
+                        size_hint_x: 0.55
+                        
+                        Label:
+                            text: 'Community Clean-up Badge'
+                            font_size: '13sp'
+                            bold: True
+                            color: 0.2, 0.2, 0.2, 1
+                            halign: 'left'
+                            valign: 'bottom'
+                            text_size: self.size
+                        
+                        Label:
+                            text: 'Show your dedication'
+                            font_size: '11sp'
+                            color: 0.5, 0.5, 0.5, 1
+                            halign: 'left'
+                            valign: 'top'
+                            text_size: self.size
+                        
+                        Label:
+                            text: '💚500'
+                            font_size: '12sp'
+                            color: 0.4, 0.73, 0.42, 1
+                            halign: 'left'
+                            valign: 'top'
+                            text_size: self.size
+                    
+                    Button:
+                        text: 'Redeem'
+                        size_hint_x: 0.3
+                        background_color: 0, 0, 0, 0
+                        color: 1, 1, 1, 1
+                        canvas.before:
+                            Color:
+                                rgba: 0.4, 0.73, 0.42, 1
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [8,]
+                        on_release: root.redeem_reward('badge', 500)
+                
+                # Item 3: Local Market Discount
+                BoxLayout:
+                    size_hint_y: None
+                    height: 80
+                    padding: [15, 10]
+                    spacing: 15
+                    canvas.before:
+                        Color:
+                            rgba: 1, 1, 1, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [10,]
+                    
+                    Label:
+                        text: '🛒'
+                        font_size: '36sp'
+                        size_hint_x: 0.15
+                    
+                    BoxLayout:
+                        orientation: 'vertical'
+                        spacing: 2
+                        size_hint_x: 0.55
+                        
+                        Label:
+                            text: '10% Discount at Local Market'
+                            font_size: '13sp'
+                            bold: True
+                            color: 0.2, 0.2, 0.2, 1
+                            halign: 'left'
+                            valign: 'bottom'
+                            text_size: self.size
+                        
+                        Label:
+                            text: 'Save on groceries'
+                            font_size: '11sp'
+                            color: 0.5, 0.5, 0.5, 1
+                            halign: 'left'
+                            valign: 'top'
+                            text_size: self.size
+                        
+                        Label:
+                            text: '💚800'
+                            font_size: '12sp'
+                            color: 0.4, 0.73, 0.42, 1
+                            halign: 'left'
+                            valign: 'top'
+                            text_size: self.size
+                    
+                    Button:
+                        text: 'Redeem'
+                        size_hint_x: 0.3
+                        background_color: 0, 0, 0, 0
+                        color: 1, 1, 1, 1
+                        canvas.before:
+                            Color:
+                                rgba: 0.4, 0.73, 0.42, 1
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [8,]
+                        on_release: root.redeem_reward('market', 800)
+                
+                # Item 4: T-Shirt
+                BoxLayout:
+                    size_hint_y: None
+                    height: 80
+                    padding: [15, 10]
+                    spacing: 15
+                    canvas.before:
+                        Color:
+                            rgba: 1, 1, 1, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [10,]
+                    
+                    Label:
+                        text: '👕'
+                        font_size: '36sp'
+                        size_hint_x: 0.15
+                    
+                    BoxLayout:
+                        orientation: 'vertical'
+                        spacing: 2
+                        size_hint_x: 0.55
+                        
+                        Label:
+                            text: 'Eco Warrior T-Shirt'
+                            font_size: '13sp'
+                            bold: True
+                            color: 0.2, 0.2, 0.2, 1
+                            halign: 'left'
+                            valign: 'bottom'
+                            text_size: self.size
+                        
+                        Label:
+                            text: 'Limited Edition Design'
+                            font_size: '11sp'
+                            color: 0.5, 0.5, 0.5, 1
+                            halign: 'left'
+                            valign: 'top'
+                            text_size: self.size
+                        
+                        Label:
+                            text: '💚800'
+                            font_size: '12sp'
+                            color: 0.4, 0.73, 0.42, 1
+                            halign: 'left'
+                            valign: 'top'
+                            text_size: self.size
+                    
+                    Button:
+                        text: 'Redeem'
+                        size_hint_x: 0.3
+                        background_color: 0, 0, 0, 0
+                        color: 1, 1, 1, 1
+                        canvas.before:
+                            Color:
+                                rgba: 0.4, 0.73, 0.42, 1
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [8,]
+                        on_release: root.redeem_reward('tshirt', 800)
+                
+                # Your Impact Section
+                BoxLayout:
+                    orientation: 'vertical'
+                    size_hint_y: None
+                    height: 120
+                    padding: [20, 15]
+                    spacing: 10
+                    canvas.before:
+                        Color:
+                            rgba: 0.88, 0.96, 0.88, 1  # Light green
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [15,]
+                    
+                    Label:
+                        text: '📊 Your Impact'
+                        font_size: '15sp'
+                        bold: True
+                        color: 0.2, 0.2, 0.2, 1
+                        size_hint_y: 0.3
+                        halign: 'left'
+                        valign: 'middle'
+                        text_size: self.size
+                    
+                    BoxLayout:
+                        size_hint_y: 0.7
+                        spacing: 30
+                        
+                        BoxLayout:
+                            orientation: 'vertical'
+                            spacing: 5
+                            
+                            Label:
+                                id: items_scanned
+                                text: '47'
+                                font_size: '28sp'
+                                bold: True
+                                color: 0.4, 0.73, 0.42, 1
+                                halign: 'center'
+                                valign: 'bottom'
+                                text_size: self.size
+                            
+                            Label:
+                                text: 'Items Scanned'
+                                font_size: '11sp'
+                                color: 0.3, 0.3, 0.3, 1
+                                halign: 'center'
+                                valign: 'top'
+                                text_size: self.size
+                        
+                        BoxLayout:
+                            orientation: 'vertical'
+                            spacing: 5
+                            
+                            Label:
+                                id: waste_diverted
+                                text: '12kg'
+                                font_size: '28sp'
+                                bold: True
+                                color: 0.4, 0.73, 0.42, 1
+                                halign: 'center'
+                                valign: 'bottom'
+                                text_size: self.size
+                            
+                            Label:
+                                text: 'Waste Diverted'
+                                font_size: '11sp'
+                                color: 0.3, 0.3, 0.3, 1
+                                halign: 'center'
+                                valign: 'top'
+                                text_size: self.size
+                
+                Widget:
+                    size_hint_y: None
+                    height: 20

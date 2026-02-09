@@ -1,0 +1,179 @@
+#:kivy 2.0
+
+<ReportScreen>:
+    name: 'report'
+    
+    # Semi-transparent overlay background
+    canvas.before:
+        Color:
+            rgba: 0.7, 0.7, 0.7, 0.8
+        Rectangle:
+            pos: self.pos
+            size: self.size
+    
+    FloatLayout:
+        # Main report card/popup
+        BoxLayout:
+            orientation: 'vertical'
+            padding: 0
+            spacing: 0
+            size_hint: 0.9, 0.75
+            pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+            canvas.before:
+                Color:
+                    rgba: 0.95, 0.95, 0.95, 1  # Light gray background
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [15,]
+            
+            # Header with close button
+            BoxLayout:
+                size_hint_y: 0.1
+                padding: [20, 15, 20, 15]
+                
+                Label:
+                    text: 'Report Waste Issue'
+                    font_size: '20sp'
+                    bold: True
+                    color: 0.1, 0.1, 0.1, 1
+                    halign: 'left'
+                    valign: 'middle'
+                    text_size: self.size
+                
+                Button:
+                    text: 'X'
+                    font_size: '20sp'
+                    size_hint_x: 0.15
+                    background_color: 0, 0, 0, 0
+                    color: 0.3, 0.3, 0.3, 1
+                    on_release: root.close_report()
+            
+            # Scrollable content
+            ScrollView:
+                do_scroll_x: False
+                do_scroll_y: True
+                
+                BoxLayout:
+                    orientation: 'vertical'
+                    padding: [25, 10, 25, 20]
+                    spacing: 20
+                    size_hint_y: None
+                    height: self.minimum_height
+                    
+                    # Info text
+                    Label:
+                        text: 'Your current location will be\nautomatically attached to this report.'
+                        font_size: '13sp'
+                        color: 0.4, 0.4, 0.4, 1
+                        size_hint_y: None
+                        height: 50
+                        halign: 'center'
+                        valign: 'middle'
+                        text_size: self.size
+                    
+                    # GPS Coordinates Section
+                    BoxLayout:
+                        orientation: 'vertical'
+                        size_hint_y: None
+                        height: 100
+                        spacing: 8
+                        padding: [15, 15]
+                        canvas.before:
+                            Color:
+                                rgba: 0.88, 0.96, 0.88, 1  # Light mint green
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [10,]
+                        
+                        Label:
+                            text: 'GPS Coordinates:'
+                            font_size: '15sp'
+                            bold: True
+                            color: 0.1, 0.1, 0.1, 1
+                            size_hint_y: 0.3
+                            halign: 'left'
+                            valign: 'middle'
+                            text_size: self.size
+                        
+                        Label:
+                            id: gps_coordinates
+                            text: '4.1561° N, 9.2325° E'
+                            font_size: '14sp'
+                            color: 0.2, 0.2, 0.2, 1
+                            size_hint_y: 0.35
+                            halign: 'left'
+                            valign: 'middle'
+                            text_size: self.size
+                        
+                        Label:
+                            id: location_name
+                            text: 'Buea, Cameroon'
+                            font_size: '13sp'
+                            color: 0.4, 0.4, 0.4, 1
+                            size_hint_y: 0.35
+                            halign: 'left'
+                            valign: 'top'
+                            text_size: self.size
+                    
+                    # Description Label
+                    Label:
+                        text: 'Describe the issue:'
+                        font_size: '16sp'
+                        bold: True
+                        color: 0.1, 0.1, 0.1, 1
+                        size_hint_y: None
+                        height: 30
+                        halign: 'left'
+                        valign: 'middle'
+                        text_size: self.size
+                    
+                    # Description Text Input
+                    BoxLayout:
+                        size_hint_y: None
+                        height: 150
+                        padding: [5, 5]
+                        canvas.before:
+                            Color:
+                                rgba: 0.88, 0.96, 0.88, 1  # Light mint green
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [10,]
+                        
+                        TextInput:
+                            id: issue_description
+                            hint_text: 'e.g., Overflowing bins at the junction\nillegal dumping sites...'
+                            multiline: True
+                            background_color: 0, 0, 0, 0
+                            foreground_color: 0.3, 0.3, 0.3, 1
+                            cursor_color: 0.4, 0.73, 0.42, 1
+                            font_size: '13sp'
+                            padding: [10, 10]
+                    
+                    Widget:
+                        size_hint_y: None
+                        height: 10
+                    
+                    # Submit Button
+                    Button:
+                        text: 'Submit Report'
+                        size_hint_y: None
+                        height: 50
+                        font_size: '16sp'
+                        bold: True
+                        background_color: 0, 0, 0, 0
+                        color: 1, 1, 1, 1
+                        canvas.before:
+                            Color:
+                                rgba: 0.4, 0.73, 0.42, 1  # Green
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [12,]
+                        on_release: root.submit_report()
+                    
+                    Widget:
+                        size_hint_y: None
+                        height: 20

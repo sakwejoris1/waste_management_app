@@ -1,0 +1,591 @@
+#:kivy 2.0
+
+<EducationScreen>:
+    name: 'education'
+    
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 0
+        spacing: 0
+        
+        # Header Section
+        BoxLayout:
+            size_hint_y: 0.08
+            padding: [15, 10, 15, 10]
+            canvas.before:
+                Color:
+                    rgba: 0.18, 0.49, 0.20, 1  # Dark green #2E7D32
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+            
+            Button:
+                text: '←'
+                font_size: '24sp'
+                size_hint_x: 0.15
+                background_color: 0, 0, 0, 0
+                color: 1, 1, 1, 1
+                on_release: root.go_back()
+            
+            Label:
+                text: 'Educational Info-Hub'
+                font_size: '18sp'
+                bold: True
+                color: 1, 1, 1, 1
+                halign: 'left'
+                valign: 'middle'
+                text_size: self.size
+        
+        # Scrollable Content
+        ScrollView:
+            do_scroll_x: False
+            do_scroll_y: True
+            
+            BoxLayout:
+                orientation: 'vertical'
+                padding: [20, 20, 20, 20]
+                spacing: 20
+                size_hint_y: None
+                height: self.minimum_height
+                canvas.before:
+                    Color:
+                        rgba: 0.95, 0.95, 0.95, 1  # Light gray background
+                    Rectangle:
+                        pos: self.pos
+                        size: self.size
+                
+                # Search Bar
+                BoxLayout:
+                    size_hint_y: None
+                    height: 50
+                    padding: [15, 10]
+                    spacing: 10
+                    canvas.before:
+                        Color:
+                            rgba: 1, 1, 1, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [25,]
+                    
+                    Label:
+                        text: '🔍'
+                        font_size: '18sp'
+                        size_hint_x: 0.1
+                    
+                    TextInput:
+                        id: search_input
+                        hint_text: 'Search for waste disposal tips'
+                        multiline: False
+                        background_color: 0, 0, 0, 0
+                        foreground_color: 0.3, 0.3, 0.3, 1
+                        cursor_color: 0.4, 0.73, 0.42, 1
+                        font_size: '14sp'
+                        padding: [0, 10]
+                        on_text: root.search_resources(self.text)
+                
+                # Waste Categories Section
+                Label:
+                    text: 'Waste Categories'
+                    font_size: '18sp'
+                    bold: True
+                    color: 0.1, 0.1, 0.1, 1
+                    size_hint_y: None
+                    height: 30
+                    halign: 'left'
+                    valign: 'middle'
+                    text_size: self.size
+                
+                # Category Grid (2x2)
+                GridLayout:
+                    cols: 2
+                    rows: 2
+                    size_hint_y: None
+                    height: 240
+                    spacing: 15
+                    
+                    # Organic Category
+                    Button:
+                        background_color: 0, 0, 0, 0
+                        on_release: root.show_category_info('organic')
+                        
+                        BoxLayout:
+                            orientation: 'vertical'
+                            spacing: 10
+                            canvas.before:
+                                Color:
+                                    rgba: 0.4, 0.73, 0.42, 1  # Green
+                                RoundedRectangle:
+                                    pos: self.pos
+                                    size: self.size
+                                    radius: [20,]
+                            
+                            Widget:
+                                size_hint_y: 0.3
+                            
+                            Label:
+                                text: '🍃'
+                                font_size: '40sp'
+                                size_hint_y: 0.4
+                            
+                            Label:
+                                text: 'Organic'
+                                font_size: '16sp'
+                                bold: True
+                                color: 1, 1, 1, 1
+                                size_hint_y: 0.3
+                    
+                    # Plastic Category
+                    Button:
+                        background_color: 0, 0, 0, 0
+                        on_release: root.show_category_info('plastic')
+                        
+                        BoxLayout:
+                            orientation: 'vertical'
+                            spacing: 10
+                            canvas.before:
+                                Color:
+                                    rgba: 0.25, 0.55, 0.95, 1  # Blue
+                                RoundedRectangle:
+                                    pos: self.pos
+                                    size: self.size
+                                    radius: [20,]
+                            
+                            Widget:
+                                size_hint_y: 0.3
+                            
+                            Label:
+                                text: '💧'
+                                font_size: '40sp'
+                                size_hint_y: 0.4
+                            
+                            Label:
+                                text: 'Plastic'
+                                font_size: '16sp'
+                                bold: True
+                                color: 1, 1, 1, 1
+                                size_hint_y: 0.3
+                    
+                    # Metal Category
+                    Button:
+                        background_color: 0, 0, 0, 0
+                        on_release: root.show_category_info('metal')
+                        
+                        BoxLayout:
+                            orientation: 'vertical'
+                            spacing: 10
+                            canvas.before:
+                                Color:
+                                    rgba: 0.95, 0.85, 0.15, 1  # Yellow
+                                RoundedRectangle:
+                                    pos: self.pos
+                                    size: self.size
+                                    radius: [20,]
+                            
+                            Widget:
+                                size_hint_y: 0.3
+                            
+                            Label:
+                                text: '⚡'
+                                font_size: '40sp'
+                                size_hint_y: 0.4
+                            
+                            Label:
+                                text: 'Metal'
+                                font_size: '16sp'
+                                bold: True
+                                color: 1, 1, 1, 1
+                                size_hint_y: 0.3
+                    
+                    # Hazardous Category
+                    Button:
+                        background_color: 0, 0, 0, 0
+                        on_release: root.show_category_info('hazardous')
+                        
+                        BoxLayout:
+                            orientation: 'vertical'
+                            spacing: 10
+                            canvas.before:
+                                Color:
+                                    rgba: 0.95, 0.15, 0.15, 1  # Red
+                                RoundedRectangle:
+                                    pos: self.pos
+                                    size: self.size
+                                    radius: [20,]
+                            
+                            Widget:
+                                size_hint_y: 0.3
+                            
+                            Label:
+                                text: '🗑️'
+                                font_size: '40sp'
+                                size_hint_y: 0.4
+                            
+                            Label:
+                                text: 'Hazardous'
+                                font_size: '16sp'
+                                bold: True
+                                color: 1, 1, 1, 1
+                                size_hint_y: 0.3
+                
+                # Learning Resources Section
+                Label:
+                    text: '📚 Learning Resources'
+                    font_size: '16sp'
+                    bold: True
+                    color: 0.1, 0.1, 0.1, 1
+                    size_hint_y: None
+                    height: 30
+                    halign: 'left'
+                    valign: 'middle'
+                    text_size: self.size
+                
+                # Article 1
+                BoxLayout:
+                    size_hint_y: None
+                    height: 110
+                    padding: [15, 12]
+                    spacing: 12
+                    canvas.before:
+                        Color:
+                            rgba: 1, 1, 1, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [12,]
+                    
+                    Button:
+                        background_color: 0, 0, 0, 0
+                        on_release: root.open_resource('article', 'source_segregation')
+                        
+                        BoxLayout:
+                            spacing: 12
+                            
+                            Label:
+                                text: '📚'
+                                font_size: '32sp'
+                                size_hint_x: 0.15
+                            
+                            BoxLayout:
+                                orientation: 'vertical'
+                                spacing: 3
+                                
+                                BoxLayout:
+                                    size_hint_y: 0.2
+                                    spacing: 5
+                                    
+                                    Label:
+                                        text: '📄 ARTICLE'
+                                        font_size: '10sp'
+                                        color: 0.25, 0.55, 0.95, 1
+                                        bold: True
+                                        halign: 'left'
+                                        valign: 'middle'
+                                        text_size: self.size
+                                        size_hint_x: 0.5
+                                    
+                                    Label:
+                                        text: '3 min read'
+                                        font_size: '10sp'
+                                        color: 0.5, 0.5, 0.5, 1
+                                        halign: 'left'
+                                        valign: 'middle'
+                                        text_size: self.size
+                                
+                                Label:
+                                    text: 'Why Source Segregation Matters'
+                                    font_size: '13sp'
+                                    bold: True
+                                    color: 0.1, 0.1, 0.1, 1
+                                    size_hint_y: 0.3
+                                    halign: 'left'
+                                    valign: 'middle'
+                                    text_size: self.size
+                                
+                                Label:
+                                    text: 'Learn how separating waste at home helps the environment and community.'
+                                    font_size: '11sp'
+                                    color: 0.4, 0.4, 0.4, 1
+                                    size_hint_y: 0.5
+                                    halign: 'left'
+                                    valign: 'top'
+                                    text_size: self.size
+                
+                # Video 1
+                BoxLayout:
+                    size_hint_y: None
+                    height: 110
+                    padding: [15, 12]
+                    spacing: 12
+                    canvas.before:
+                        Color:
+                            rgba: 1, 1, 1, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [12,]
+                    
+                    Button:
+                        background_color: 0, 0, 0, 0
+                        on_release: root.open_resource('video', 'recycled_plastic')
+                        
+                        BoxLayout:
+                            spacing: 12
+                            
+                            Label:
+                                text: '📹'
+                                font_size: '32sp'
+                                size_hint_x: 0.15
+                            
+                            BoxLayout:
+                                orientation: 'vertical'
+                                spacing: 3
+                                
+                                BoxLayout:
+                                    size_hint_y: 0.2
+                                    spacing: 5
+                                    
+                                    Label:
+                                        text: '▶️ VIDEO'
+                                        font_size: '10sp'
+                                        color: 0.95, 0.15, 0.15, 1
+                                        bold: True
+                                        halign: 'left'
+                                        valign: 'middle'
+                                        text_size: self.size
+                                        size_hint_x: 0.5
+                                    
+                                    Label:
+                                        text: '4 min watch'
+                                        font_size: '10sp'
+                                        color: 0.5, 0.5, 0.5, 1
+                                        halign: 'left'
+                                        valign: 'middle'
+                                        text_size: self.size
+                                
+                                Label:
+                                    text: 'The Journey of Recycled Plastic'
+                                    font_size: '13sp'
+                                    bold: True
+                                    color: 0.1, 0.1, 0.1, 1
+                                    size_hint_y: 0.3
+                                    halign: 'left'
+                                    valign: 'middle'
+                                    text_size: self.size
+                                
+                                Label:
+                                    text: 'Follow a plastic bottle from your bin to its new life as a product.'
+                                    font_size: '11sp'
+                                    color: 0.4, 0.4, 0.4, 1
+                                    size_hint_y: 0.5
+                                    halign: 'left'
+                                    valign: 'top'
+                                    text_size: self.size
+                
+                # Article 2
+                BoxLayout:
+                    size_hint_y: None
+                    height: 110
+                    padding: [15, 12]
+                    spacing: 12
+                    canvas.before:
+                        Color:
+                            rgba: 1, 1, 1, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [12,]
+                    
+                    Button:
+                        background_color: 0, 0, 0, 0
+                        on_release: root.open_resource('article', 'reducing_waste_buea')
+                        
+                        BoxLayout:
+                            spacing: 12
+                            
+                            Label:
+                                text: '📚'
+                                font_size: '32sp'
+                                size_hint_x: 0.15
+                            
+                            BoxLayout:
+                                orientation: 'vertical'
+                                spacing: 3
+                                
+                                BoxLayout:
+                                    size_hint_y: 0.2
+                                    spacing: 5
+                                    
+                                    Label:
+                                        text: '📄 ARTICLE'
+                                        font_size: '10sp'
+                                        color: 0.25, 0.55, 0.95, 1
+                                        bold: True
+                                        halign: 'left'
+                                        valign: 'middle'
+                                        text_size: self.size
+                                        size_hint_x: 0.5
+                                    
+                                    Label:
+                                        text: '2 min read'
+                                        font_size: '10sp'
+                                        color: 0.5, 0.5, 0.5, 1
+                                        halign: 'left'
+                                        valign: 'middle'
+                                        text_size: self.size
+                                
+                                Label:
+                                    text: 'Reducing Waste in Buea:'
+                                    font_size: '13sp'
+                                    bold: True
+                                    color: 0.1, 0.1, 0.1, 1
+                                    size_hint_y: 0.3
+                                    halign: 'left'
+                                    valign: 'middle'
+                                    text_size: self.size
+                                
+                                Label:
+                                    text: 'Community Tips\nPractical tips from your neighbors on minimizing household waste.'
+                                    font_size: '11sp'
+                                    color: 0.4, 0.4, 0.4, 1
+                                    size_hint_y: 0.5
+                                    halign: 'left'
+                                    valign: 'top'
+                                    text_size: self.size
+                
+                # Video 2
+                BoxLayout:
+                    size_hint_y: None
+                    height: 110
+                    padding: [15, 12]
+                    spacing: 12
+                    canvas.before:
+                        Color:
+                            rgba: 1, 1, 1, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [12,]
+                    
+                    Button:
+                        background_color: 0, 0, 0, 0
+                        on_release: root.open_resource('video', 'illegal_dumping')
+                        
+                        BoxLayout:
+                            spacing: 12
+                            
+                            Label:
+                                text: '📹'
+                                font_size: '32sp'
+                                size_hint_x: 0.15
+                            
+                            BoxLayout:
+                                orientation: 'vertical'
+                                spacing: 3
+                                
+                                BoxLayout:
+                                    size_hint_y: 0.2
+                                    spacing: 5
+                                    
+                                    Label:
+                                        text: '▶️ VIDEO'
+                                        font_size: '10sp'
+                                        color: 0.95, 0.15, 0.15, 1
+                                        bold: True
+                                        halign: 'left'
+                                        valign: 'middle'
+                                        text_size: self.size
+                                        size_hint_x: 0.5
+                                    
+                                    Label:
+                                        text: '6 min watch'
+                                        font_size: '10sp'
+                                        color: 0.5, 0.5, 0.5, 1
+                                        halign: 'left'
+                                        valign: 'middle'
+                                        text_size: self.size
+                                
+                                Label:
+                                    text: 'The Impact of Illegal Dumping'
+                                    font_size: '13sp'
+                                    bold: True
+                                    color: 0.1, 0.1, 0.1, 1
+                                    size_hint_y: 0.3
+                                    halign: 'left'
+                                    valign: 'middle'
+                                    text_size: self.size
+                                
+                                Label:
+                                    text: 'Understanding how improper waste disposal affects our environment.'
+                                    font_size: '11sp'
+                                    color: 0.4, 0.4, 0.4, 1
+                                    size_hint_y: 0.5
+                                    halign: 'left'
+                                    valign: 'top'
+                                    text_size: self.size
+                
+                # Quick Tips Card
+                BoxLayout:
+                    orientation: 'vertical'
+                    size_hint_y: None
+                    height: 200
+                    padding: [20, 15]
+                    spacing: 8
+                    canvas.before:
+                        Color:
+                            rgba: 0.4, 0.73, 0.42, 1  # Green
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [15,]
+                    
+                    Label:
+                        text: '💡 Quick Tips for Better Waste Management'
+                        font_size: '14sp'
+                        bold: True
+                        color: 1, 1, 1, 1
+                        size_hint_y: 0.2
+                        halign: 'left'
+                        valign: 'middle'
+                        text_size: self.size
+                    
+                    BoxLayout:
+                        orientation: 'vertical'
+                        spacing: 6
+                        size_hint_y: 0.8
+                        
+                        Label:
+                            text: '✓ Rinse containers before recycling to prevent contamination'
+                            font_size: '11sp'
+                            color: 1, 1, 1, 0.95
+                            halign: 'left'
+                            valign: 'middle'
+                            text_size: self.size
+                        
+                        Label:
+                            text: '✓ Bring reusable bags when shopping to reduce plastic waste'
+                            font_size: '11sp'
+                            color: 1, 1, 1, 0.95
+                            halign: 'left'
+                            valign: 'middle'
+                            text_size: self.size
+                        
+                        Label:
+                            text: '✓ Start a compost bin for organic waste at home'
+                            font_size: '11sp'
+                            color: 1, 1, 1, 0.95
+                            halign: 'left'
+                            valign: 'middle'
+                            text_size: self.size
+                        
+                        Label:
+                            text: '✓ Never mix batteries in regular trash - use special collection points'
+                            font_size: '11sp'
+                            color: 1, 1, 1, 0.95
+                            halign: 'left'
+                            valign: 'middle'
+                            text_size: self.size
+                
+                Widget:
+                    size_hint_y: None
+                    height: 20

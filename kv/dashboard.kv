@@ -1,0 +1,367 @@
+#:kivy 2.0
+
+<DashboardScreen>:
+    name: 'dashboard'
+    
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 0
+        spacing: 0
+        
+        # Header Section
+        BoxLayout:
+            size_hint_y: 0.12
+            padding: [20, 10, 20, 10]
+            canvas.before:
+                Color:
+                    rgba: 0.18, 0.49, 0.20, 1  # Dark green #2E7D32
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [0, 0, 20, 20]
+            
+            BoxLayout:
+                orientation: 'vertical'
+                spacing: 2
+                
+                Label:
+                    text: 'Welcome back'
+                    font_size: '12sp'
+                    color: 1, 1, 1, 0.8
+                    size_hint_y: 0.4
+                    halign: 'left'
+                    valign: 'middle'
+                    text_size: self.size
+                
+                Label:
+                    text: 'Sakwe Jovi'
+                    font_size: '20sp'
+                    bold: True
+                    color: 1, 1, 1, 1
+                    size_hint_y: 0.6
+                    halign: 'left'
+                    valign: 'middle'
+                    text_size: self.size
+            
+            Widget:
+                size_hint_x: 0.2
+            
+            # Notification Bell
+            BoxLayout:
+                size_hint_x: 0.15
+                
+                Button:
+                    text: '🔔'
+                    font_size: '24sp'
+                    background_color: 0, 0, 0, 0
+                    color: 1, 1, 1, 1
+                    on_release: root.show_notifications()
+                    
+                    canvas.before:
+                        Color:
+                            rgba: 0.8, 0.2, 0.2, 1 if self.state == 'normal' else 0.6
+                        Ellipse:
+                            pos: self.center_x + 10, self.center_y + 10
+                            size: 8, 8
+        
+        # Main Content with light background
+        BoxLayout:
+            orientation: 'vertical'
+            padding: [20, 20, 20, 20]
+            spacing: 15
+            canvas.before:
+                Color:
+                    rgba: 0.91, 0.96, 0.91, 1  # Light mint #E8F5E9
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+            
+            # Camera Scan Card
+            BoxLayout:
+                size_hint_y: 0.35
+                canvas.before:
+                    Color:
+                        rgba: 0.4, 0.73, 0.42, 1  # Light green #66BB6A
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [20,]
+                
+                Button:
+                    background_color: 0, 0, 0, 0
+                    on_release: root.open_camera()
+                    
+                    BoxLayout:
+                        orientation: 'vertical'
+                        spacing: 10
+                        padding: 20
+                        
+                        Widget:
+                            size_hint_y: 0.2
+                        
+                        Label:
+                            text: '📷'
+                            font_size: '60sp'
+                            size_hint_y: 0.4
+                            color: 1, 1, 1, 1
+                        
+                        Label:
+                            text: 'Scan Identify Waste'
+                            font_size: '18sp'
+                            bold: True
+                            color: 1, 1, 1, 1
+                            size_hint_y: 0.2
+                        
+                        Label:
+                            text: 'Tap to Use AI waste Identification'
+                            font_size: '12sp'
+                            color: 1, 1, 1, 0.9
+                            size_hint_y: 0.2
+                        
+                        Widget:
+                            size_hint_y: 0.2
+            
+            # Reward Points Card
+            BoxLayout:
+                size_hint_y: 0.12
+                padding: [15, 10]
+                spacing: 10
+                canvas.before:
+                    Color:
+                        rgba: 1, 1, 1, 1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [15,]
+                
+                Button:
+                    background_color: 0, 0, 0, 0
+                    on_release: root.open_incentive()
+                    
+                    BoxLayout:
+                        spacing: 10
+                        
+                        BoxLayout:
+                            orientation: 'vertical'
+                            spacing: 2
+                            size_hint_x: 0.8
+                            
+                            Label:
+                                text: 'Current Reward Points'
+                                font_size: '11sp'
+                                color: 0.4, 0.4, 0.4, 1
+                                halign: 'left'
+                                valign: 'bottom'
+                                text_size: self.size
+                                size_hint_y: 0.4
+                            
+                            Label:
+                                id: reward_points
+                                text: '1250'
+                                font_size: '28sp'
+                                bold: True
+                                color: 0.4, 0.73, 0.42, 1  # Green
+                                halign: 'left'
+                                valign: 'top'
+                                text_size: self.size
+                                size_hint_y: 0.6
+                        
+                        Label:
+                            text: '🏆'
+                            font_size: '35sp'
+                            size_hint_x: 0.2
+            
+            # Impact Score Card
+            BoxLayout:
+                size_hint_y: 0.12
+                padding: [15, 10]
+                spacing: 10
+                canvas.before:
+                    Color:
+                        rgba: 1, 1, 1, 1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [15,]
+                
+                BoxLayout:
+                    orientation: 'vertical'
+                    spacing: 2
+                    
+                    Label:
+                        text: 'Impact Score'
+                        font_size: '11sp'
+                        color: 0.4, 0.4, 0.4, 1
+                        halign: 'left'
+                        valign: 'bottom'
+                        text_size: self.size
+                        size_hint_y: 0.4
+                    
+                    Label:
+                        id: impact_score
+                        text: '5kg CO₂'
+                        font_size: '24sp'
+                        bold: True
+                        color: 0.4, 0.73, 0.42, 1
+                        halign: 'left'
+                        valign: 'top'
+                        text_size: self.size
+                        size_hint_y: 0.6
+            
+            # Quick Actions Label
+            Label:
+                text: 'Quick Actions'
+                font_size: '16sp'
+                bold: True
+                color: 0.2, 0.2, 0.2, 1
+                halign: 'left'
+                valign: 'middle'
+                text_size: self.size
+                size_hint_y: 0.06
+            
+            # Quick Actions Items
+            BoxLayout:
+                orientation: 'vertical'
+                spacing: 10
+                size_hint_y: 0.23
+                
+                # Report Overflowing Bin
+                BoxLayout:
+                    size_hint_y: 0.33
+                    padding: [15, 8]
+                    spacing: 15
+                    canvas.before:
+                        Color:
+                            rgba: 1, 1, 1, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [12,]
+                    
+                    Button:
+                        background_color: 0, 0, 0, 0
+                        on_release: root.open_report()
+                        
+                        BoxLayout:
+                            spacing: 15
+                            
+                            Label:
+                                text: '⚠️'
+                                font_size: '24sp'
+                                size_hint_x: 0.15
+                                color: 0.9, 0.3, 0.3, 1
+                            
+                            BoxLayout:
+                                orientation: 'vertical'
+                                spacing: 2
+                                
+                                Label:
+                                    text: 'Report Overflowing Bin'
+                                    font_size: '14sp'
+                                    bold: True
+                                    color: 0.2, 0.2, 0.2, 1
+                                    halign: 'left'
+                                    valign: 'bottom'
+                                    text_size: self.size
+                                
+                                Label:
+                                    text: 'Help Keep Buea Clean'
+                                    font_size: '11sp'
+                                    color: 0.5, 0.5, 0.5, 1
+                                    halign: 'left'
+                                    valign: 'top'
+                                    text_size: self.size
+                
+                # View Collection Map
+                BoxLayout:
+                    size_hint_y: 0.33
+                    padding: [15, 8]
+                    spacing: 15
+                    canvas.before:
+                        Color:
+                            rgba: 1, 1, 1, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [12,]
+                    
+                    Button:
+                        background_color: 0, 0, 0, 0
+                        on_release: root.open_map()
+                        
+                        BoxLayout:
+                            spacing: 15
+                            
+                            Label:
+                                text: '📍'
+                                font_size: '24sp'
+                                size_hint_x: 0.15
+                                color: 0.3, 0.5, 0.9, 1
+                            
+                            BoxLayout:
+                                orientation: 'vertical'
+                                spacing: 2
+                                
+                                Label:
+                                    text: 'View Collection Map'
+                                    font_size: '14sp'
+                                    bold: True
+                                    color: 0.2, 0.2, 0.2, 1
+                                    halign: 'left'
+                                    valign: 'bottom'
+                                    text_size: self.size
+                                
+                                Label:
+                                    text: 'Find nearby Collection point'
+                                    font_size: '11sp'
+                                    color: 0.5, 0.5, 0.5, 1
+                                    halign: 'left'
+                                    valign: 'top'
+                                    text_size: self.size
+                
+                # Educational Tips
+                BoxLayout:
+                    size_hint_y: 0.33
+                    padding: [15, 8]
+                    spacing: 15
+                    canvas.before:
+                        Color:
+                            rgba: 1, 1, 1, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [12,]
+                    
+                    Button:
+                        background_color: 0, 0, 0, 0
+                        on_release: root.open_education()
+                        
+                        BoxLayout:
+                            spacing: 15
+                            
+                            Label:
+                                text: '📚'
+                                font_size: '24sp'
+                                size_hint_x: 0.15
+                                color: 0.9, 0.7, 0.2, 1
+                            
+                            BoxLayout:
+                                orientation: 'vertical'
+                                spacing: 2
+                                
+                                Label:
+                                    text: 'Educational Tips'
+                                    font_size: '14sp'
+                                    bold: True
+                                    color: 0.2, 0.2, 0.2, 1
+                                    halign: 'left'
+                                    valign: 'bottom'
+                                    text_size: self.size
+                                
+                                Label:
+                                    text: 'Learn Proper Waste Disposal'
+                                    font_size: '11sp'
+                                    color: 0.5, 0.5, 0.5, 1
+                                    halign: 'left'
+                                    valign: 'top'
+                                    text_size: self.size
